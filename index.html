@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio Web Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for overlay effect in gallery */
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Custom CSS for modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            animation: zoom 0.6s;
+        }
+        
+        @keyframes zoom {
+            from {transform: scale(0.1)}
+            to {transform: scale(1)}
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Custom styles for modal content */
+        .modal-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+        }
+        
+        .modal-image-container {
+            max-width: 80%;
+            max-height: 70vh;
+            margin-bottom: 20px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+        
+        .modal-caption {
+            color: white;
+            text-align: center;
+            max-width: 80%;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.7);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header with Slider -->
+    <header class="relative">
+        <!-- Navigation Menu -->
+        <nav class="bg-white shadow-md fixed w-full z-50">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex justify-between items-center">
+                    <div class="text-xl font-bold text-indigo-600">Mi Sitio Web</div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#inicio" class="text-gray-700 hover:text-indigo-600 transition">Inicio</a>
+                        <a href="#sobre-nosotros" class="text-gray-700 hover:text-indigo-600 transition">Sobre Nosotros</a>
+                        <a href="#galeria" class="text-gray-700 hover:text-indigo-600 transition">Galería</a>
+                        <a href="#videos" class="text-gray-700 hover:text-indigo-600 transition">Videos</a>
+                        <a href="#contacto" class="text-gray-700 hover:text-indigo-600 transition">Contacto</a>
+                        <a href="#ubicacion" class="text-gray-700 hover:text-indigo-600 transition">Ubicación</a>
+                        <a href="#comentarios" class="text-gray-700 hover:text-indigo-600 transition">Comentarios</a>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white pb-4 px-4">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Inicio</a>
+                <a href="#sobre-nosotros" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Sobre Nosotros</a>
+                <a href="#galeria" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Galería</a>
+                <a href="#videos" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Videos</a>
+                <a href="#contacto" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Contacto</a>
+                <a href="#ubicacion" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Ubicación</a>
+                <a href="#comentarios" class="block py-2 text-gray-700 hover:text-indigo-600 transition">Comentarios</a>
+            </div>
+        </nav>
+        
+        <!-- Slider/Carousel -->
+        <div id="slider" class="pt-16 h-screen max-h-[80vh] relative overflow-hidden">
+            <!-- Slides -->
+            <div class="relative h-full">
+                <!-- Slide 1 -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gray-200 transition-opacity duration-1000 ease-in-out opacity-100">
+                    <img src="img/jaguar.jpg" alt="Slide 1" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <h1 class="text-4xl md:text-6xl font-bold text-white text-center px-4">Bienvenidos a Mi Sitio Web</h1>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gray-200 transition-opacity duration-1000 ease-in-out opacity-0">
+                    <img src="img/gato monte.jpg" alt="Slide 2" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <h1 class="text-4xl md:text-6xl font-bold text-white text-center px-4">Explora Nuestro Contenido</h1>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gray-200 transition-opacity duration-1000 ease-in-out opacity-0">
+                    <img src="img/zorro bueno.jpg" alt="Slide 3" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <h1 class="text-4xl md:text-6xl font-bold text-white text-center px-4">Descubre Más</h1>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gray-200 transition-opacity duration-1000 ease-in-out opacity-0">
+                    <img src="img/puerco caitetu.jpg" alt="Slide 4" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                        <h1 class="text-4xl md:text-6xl font-bold text-white text-center px-4">Conéctate Con Nosotros</h1>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation buttons -->
+            <button id="prevButton" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-50 rounded-full p-2 hover:bg-opacity-75 transition">
+                <svg class="w-8 h-8 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round, stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+            <button id="nextButton" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white bg-opacity-50 rounded-full p-2 hover:bg-opacity-75 transition">
+                <svg class="w-8 h-8 text-gray-800" fill="none, stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+            
+            <!-- Indicators -->
+            <div class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 indicator-button hover:bg-opacity-75 transition active" data-slide="0"></button>
+                <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 indicator-button hover:bg-opacity-75 transition" data-slide="1"></button>
+                <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 indicator-button hover:bg-opacity-75 transition" data-slide="2"></button>
+                <button class="w-3 h-3 rounded-full bg-white bg-opacity-50 indicator-button hover:bg-opacity-75 transition" data-slide="3"></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- About Section -->
+        <section id="sobre-nosotros" class="py-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Sobre Nosotros</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <p class="text-lg text-gray-700 mb-6">
+                   Soy estudiante del 6to de Secundaria y esta es mi página web, creada especialmente para nuestro proyecto de innovación.
+                </p>
+                <p class="text-lg text-gray-700 mb-6">
+                    Formamos parte de la promoción y en este espacio comparto información sobre nuestras actividades, logros y aprendizajes.
+                </p>
+                <p class="text-lg text-gray-700">
+                    Aquí mostramos el esfuerzo, la creatividad y el compromiso que caracterizan a nuestra promo, con el objetivo de inspirar y dejar huella en nuestra etapa escolar.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="galeria" class="py-12 bg-gray-100 rounded-lg">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Galería</h2>
+                    <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-10">
+                    <!-- Gallery Items -->
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/tucann.jpg" alt="Gallery item 1" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(0)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/aurora.jpg" alt="Gallery item 2" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(1)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/loro hablador.jpg" alt="Gallery item 3" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(2)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/loro.jpg" alt="Gallery item 4" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(3)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/tucancillo.jpg" alt="Gallery item 5" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(4)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/sayubu.jpg" alt="Gallery item 6" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(5)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/conejo.jpg" alt="Gallery item 7" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(6)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+                    <div class="gallery-item overflow-hidden rounded-lg shadow-md bg-white">
+                        <img src="img/armadillo.jpg" alt="Gallery item 8" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <h3 class="font-semibold text-lg mb-2">OBSERVANDO</h3>
+                            <button onclick="openModal(7)" class="text-indigo-600 hover:text-indigo-800 font-medium">Más detalles</button>
+                        </div>
+                    </div>
+        </section>
+
+
+
+
+               
+
+        <!-- Videos Section -->
+        <section id="videos" class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nuestros Videos</h2>
+                    <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+                        <div class="relative pb-[56.25%] h-0 overflow-hidden">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="video/WhatsApp Video 2025-05-21 at 4.18.29 PM.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Presentación de Nuestros Servicios</h3>
+                            <p class="text-gray-700">Conoce más sobre lo que ofrecemos y cómo podemos ayudarte con nuestros servicios personalizados.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg">
+                        <div class="relative pb-[56.25%] h-0 overflow-hidden">
+                            <iframe class="absolute top-0 left-0 w-full h-full" src="video/zoo.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2">Testimonios de Clientes</h3>
+                            <p class="text-gray-700">Escucha lo que nuestros clientes satisfechos tienen que decir sobre nuestra empresa y servicios.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="py-12 bg-indigo-50 rounded-lg">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contáctanos</h2>
+                    <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Asunto</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <div class="flex justify-center">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                                Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-16 text-center">
+                        <h3 class="text-xl font-semibold mb-4">También puedes contactarnos por WhatsApp</h3>
+                        <a href="https://wa.me/+59177984785" target="_blank" class="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition transform hover:scale-105">
+                            <i class="fab fa-whatsapp text-2xl mr-2"></i> Escríbeme por WhatsApp
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 text-center">
+                        <h3 class="text-xl font-semibold mb-4">Síguenos en Redes Sociales</h3>
+                        <div class="flex justify-center space-x-6">
+                            <a href="#" class="social-icon text-pink-500 hover:text-pink-700 text-3xl">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="#" class="social-icon text-blue-600 hover:text-blue-800 text-3xl">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="social-icon text-purple-500 hover:text-purple-700 text-3xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="ubicacion" class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Ubicación</h2>
+                    <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="p-8">
+                        <h3 class="text-xl font-semibold mb-2">Nuestra Ubicación</h3>
+                        <p class="text-gray-600 mb-6">El Carmen Rivero Tórrez, Santa Cruz, Bolivia</p>
+                        <div class="relative h-96 w-full overflow-hidden rounded-lg border border-gray-200">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.822321343131!2d-63.18411158571841!3d-17.722445688048805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e99f4c4f3f3b%3A0x9a9a9a9a9a9a9a9a!2sEl%20Carmen%20Rivero%20T%C3%B3rrez%2C%20Santa%20Cruz%2C%20Bolivia!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments Section -->
+        <section id="comentarios" class="py-12 bg-gray-100 rounded-lg">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Comentarios y Sugerencias</h2>
+                    <div class="w-24 h-1 bg-indigo-600 mx-auto"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-md">
+                    <form id="commentForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="commentName" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                                <input type="text" id="commentName" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label for="commentEmail" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                                <input type="email" id="commentEmail" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="commentText" class="block text-sm font-medium text-gray-700 mb-1">Tu Comentario o Sugerencia</label>
+                            <textarea id="commentText" name="comment" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                        </div>
+                        <div class="flex justify-center">
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                                Enviar Comentario
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="commentsList" class="mt-12 space-y-6">
+                        <!-- Example comments (these would normally come from a database) -->
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-4">JP</div>
+                                <div>
+                                    <h4 class="font-bold">Juan Pérez</h4>
+                                    <p class="text-sm text-gray-500">Hace 2 días</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Excelente servicio y atención al cliente. Los recomiendo ampliamente.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-4">MG</div>
+                                <div>
+                                    <h4 class="font-bold">María Gómez</h4>
+                                    <p class="text-sm text-gray-500">Hace 1 semana</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Me encantaría que agregaran más opciones de pago en su plataforma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Mi Sitio Web</h3>
+                    <p class="text-gray-300">Proyecto  dedicada a U.E Rincon del Tigre para  brindar servicios de calidad con un enfoque personalizado en El Carmen Rivero Tórrez, Santa Cruz, Bolivia.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-white transition">Inicio</a></li>
+                        <li><a href="#sobre-nosotros" class="text-gray-300 hover:text-white transition">Sobre Nosotros</a></li>
+                        <li><a href="#galeria" class="text-gray-300 hover:text-white transition">Galería</a></li>
+                        <li><a href="#videos" class="text-gray-300 hover:text-white transition">Videos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Más Información</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#contacto" class="text-gray-300 hover:text-white transition">Contacto</a></li>
+                        <li><a href="#ubicacion" class="text-gray-300 hover:text-white transition">Ubicación</a></li>
+                        <li><a href="#comentarios" class="text-gray-300 hover:text-white transition">Comentarios</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Síguenos</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition text-2xl">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="https://wa.me/+59177984785" class="text-green-400 hover:text-green-300 transition flex items-center">
+                            <i class="fab fa-whatsapp text-xl mr-2"></i> +591 77984785
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025Mi Sitio Web. Todos los derechos reservados a los estudiantes del 6to de secundaria Tecnica tecnologia Especializada.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gallery Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-container">
+            <div class="modal-image-container">
+                <img class="modal-image" id="modalImage">
+            </div>
+            <div class="modal-caption" id="caption"></div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/+59177984785" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition transform hover:scale-110">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('#slider > div > div');
+        const indicators = document.querySelectorAll('.indicator-button');
+        
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.style.opacity = index === n ? '1' : '0';
+            });
+            
+            indicators.forEach((indicator, index) => {
+                if (index === n) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+            
+            currentSlide = n;
+        }
+        
+        document.getElementById('prevButton').addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        });
+        
+        document.getElementById('nextButton').addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        });
+        
+        indicators.forEach(indicator => {
+            indicator.addEventListener('click', () => {
+                const slideIndex = parseInt(indicator.getAttribute('data-slide'));
+                showSlide(slideIndex);
+            });
+        });
+        
+        // Auto slide change every 5 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // Gallery Modal Functionality
+        const galleryItems = [
+            { 
+                imgSrc: "img/tucann.jpg", 
+                title: "TUCAN", 
+                description: "El tucán es un ave tropical de tamaño mediano, conocida por su pico largo, grande y colorido, que a pesar de su tamaño es ligero y le permite alcanzar frutas en ramas alejadas.Su plumaje combina colores vivos, generalmente negro con pecho amarillo brillante y detalles rojos o verdes según la especie, lo que le proporciona camuflaje y atractivo visual.Es un ave sociable y activa, que se desplaza entre los árboles en grupos pequeños, emite fuertes llamadas para comunicarse y cumple un papel importante en la dispersión de semillas dentro del ecosistema.El tucán generalmente se reproduce una vez al año"
+            },
+            { 
+                imgSrc: "img/aurora.jpg ", 
+                title: "AURORA", 
+                description: "Tamaño: Ave de tamaño mediano, generalmente entre 30 y 35 cm de longitud.Plumaje: Muy colorido; presenta pecho rojo brillante, dorso verde metálico y cabeza oscura, con destellos iridiscentes que varían según la luz.Pico y ojos: Pico corto y robusto, adaptado para atrapar insectos y frutas; ojos grandes y expresivos.Cola: Larga y estilizada, con plumas de colores que ayudan en el equilibrio durante el vuelo."
+            },
+            { 
+                imgSrc: "img/loro hablador.jpg", 
+                title: "LORO CABEZA AMARRILLA", 
+                description: "Plumaje: generalmente muy vistoso, con combinaciones de verde, rojo, azul, amarillo y naranja.Pico: fuerte y curvado, adaptado para romper semillas, frutas y nueces.Alimentación: se basa en semillas, frutas, flores, néctar e insectos en algunas especies.Comportamiento: son aves sociales, inteligentes y pueden vivir en bandadas.Comunicación: destacan por su habilidad para imitar voces humanas y otros sonidos."
+            },
+            { 
+                imgSrc: "img/loro.jpg", 
+                title: "LORO VERDE ", 
+                description: "El loro Tarechi es un ave de tamaño mediano, con plumaje predominantemente verde y toques de amarillo y rojo en alas y cabeza.Posee un pico curvado y fuerte, patas prensiles y ojos vivos que reflejan su inteligencia.Habita principalmente bosques y áreas arboladas, contribuyendo a la dispersión de semillas y al equilibrio del ecosistema. El loro Tarechi generalmente se reproduce una vez al año:La puesta suele ser de 2 a 4 huevos.El período de incubación dura entre 21 y 28 días.Las crías permanecen en el nido aproximadamente 6 a 8 semanas antes de independizarse."
+            },
+            { 
+                imgSrc: "img/tucancillo.jpg", 
+                title: "TUCANCILLO", 
+                description: "El tucancillo es un ave pequeña y colorida, caracterizada por su pico grande y llamativo en proporción a su cuerpo, ideal para alcanzar frutos.Su plumaje combina colores vivos como rojo, amarillo, verde y negro, que le sirven para camuflarse entre la vegetación.La puesta suele ser de 2 a 4 huevos. La incubación dura entre 16 y 18 días, a cargo principalmente de la hembra.Las crías permanecen en el nido aproximadamente 4 a 5 semanas antes de independizarse."
+            },
+            { 
+                imgSrc: "img/sayubu.jpg", 
+                title: "SAYUCO", 
+                description: "Tamaño: Ave de tamaño mediano, generalmente entre 30 y 35 cm de longitud.Plumaje: Muy colorido; presenta pecho rojo brillante, dorso verde metálico y cabeza oscura, con destellos iridiscentes que varían según la luz.Pico y ojos: Pico corto y robusto, adaptado para atrapar insectos y frutas; ojos grandes y expresivos."
+            },
+            { 
+                imgSrc: "img/conejo.jpg", 
+                title: "CONEJO", 
+                description: "El conejo del monte es un mamífero pequeño de cuerpo compacto, orejas largas y patas traseras fuertes que le permiten saltar con agilidad. Su pelaje, generalmente marrón o gris, le sirve para camuflarse entre la vegetación. Se alimenta de hierbas, hojas y raíces, y suele ser más activo durante el amanecer y el atardecer. Vive en madrigueras o refugios naturales dentro de los bosques y matorrales.El conejo del monte se reproduce varias veces al año, generalmente entre 3 y 5 veces. Cada camada puede tener de 2 a 6 crías, y el período de gestación dura aproximadamente 30 días."
+            },
+            { 
+                imgSrc: "img/armadillo.jpg", 
+                title: "ARMADILLO", 
+                description: "Cuerpo: Robusto y alargado, con caparazón rígido formado por placas óseas que protegen espalda, cabeza y cola.Pelaje y piel: Cubierto de placas duras en la parte dorsal, con piel más blanda en el vientre; el color varía entre marrón y gris.Cabeza y extremidades: Cabeza pequeña con hocico puntiagudo, ojos pequeños y orejas cortas; patas cortas pero fuertes con garras adaptadas para excavar.Tamaño: Varía según la especie, generalmente entre 30 y 50 cm de longitud y un peso de 2 a 6 kg."
+            },
+           
+        ];
+        
+
+        
+        function openModal(index) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const captionText = document.getElementById('caption');
+            
+            modal.style.display = "block";
+            modalImg.src = galleryItems[index].imgSrc;
+            modalImg.alt = galleryItems[index].title;
+            captionText.innerHTML = `<h3 class="text-2xl font-bold mb-4">${galleryItems[index].title}</h3><p class="text-lg">${galleryItems[index].description}</p>`;
+            
+            // Prevent scrolling when modal is open
+            document.body.style.overflow = "hidden";
+        }
+        
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+            // Restore scrolling
+            document.body.style.overflow = "auto";
+        }
+        
+        // Close modal when clicking outside the image
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to your server
+            // For demonstration purposes, we'll just show an alert
+            alert(`Gracias ${name}! Tu mensaje ha sido enviado. Te responderemos a ${email} pronto.`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Comment Form Submission
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('commentName').value;
+            const email = document.getElementById('commentEmail').value;
+            const comment = document.getElementById('commentText').value;
+            
+            // Create new comment element
+            const commentsList = document.getElementById('commentsList');
+            const newComment = document.createElement('div');
+            newComment.className = 'bg-gray-50 p-6 rounded-lg';
+            newComment.innerHTML = `
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold mr-4">${name.charAt(0)}</div>
+                    <div>
+                        <h4 class="font-bold">${name}</h4>
+                        <p class="text-sm text-gray-500">Justo ahora</p>
+                    </div>
+                </div>
+                <p class="text-gray-700">${comment}</p>
+            `;
+            
+            // Add new comment to the beginning of the list
+            commentsList.insertBefore(newComment, commentsList.firstChild);
+            
+            // Reset form
+            this.reset();
+            
+            alert('¡Gracias por tu comentario!');
+        });
+    </script>
+</body>
+</html>
